@@ -12,6 +12,20 @@
 .envelope-wrapper {
   perspective: 1500px;
   animation: floatIn 1.5s ease-out;
+  position: relative;
+}
+
+.envelope-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 450px;
+  height: 330px;
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+  z-index: -1;
 }
 
 .envelope {
@@ -37,6 +51,39 @@
 .envelope-front {
   text-align: center;
   padding: 40px;
+  position: relative;
+}
+
+.envelope-decoration {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+  opacity: 0.2;
+}
+
+.envelope-decoration.top-left {
+  top: 10px;
+  left: 10px;
+  border-radius: 0 50% 0 0;
+}
+
+.envelope-decoration.top-right {
+  top: 10px;
+  right: 10px;
+  border-radius: 50% 0 0 0;
+}
+
+.envelope-decoration.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-radius: 0 0 50% 0;
+}
+
+.envelope-decoration.bottom-right {
+  bottom: 10px;
+  right: 10px;
+  border-radius: 0 0 0 50%;
 }
 
 .envelope-seal {
@@ -70,6 +117,14 @@
   font-size: 20px;
   color: #8b001f;
   font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.envelope-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  color: #c9184a;
+  font-style: italic;
 }
 
 .open-button {
@@ -86,14 +141,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: background 0.3s ease, transform 0.2s ease;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
   box-shadow: 0 4px 15px rgba(201, 24, 74, 0.3);
 }
 
 .open-button:hover {
   background: linear-gradient(135deg, #c9184a 0%, #8b001f 100%);
   transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(201, 24, 74, 0.4);
+  box-shadow: 0 6px 20px rgba(201, 24, 74, 0.5);
 }
 
 /* Card Opened Styles */
@@ -123,11 +178,17 @@
   transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
 }
 
-/* Music Control */
-.music-control {
+/* Controls */
+.card-controls {
   position: absolute;
   top: 20px;
   right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.control-button {
   width: 50px;
   height: 50px;
   background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
@@ -140,18 +201,65 @@
   justify-content: center;
   transition: background 0.3s ease, transform 0.2s ease;
   box-shadow: 0 4px 15px rgba(201, 24, 74, 0.3);
-  z-index: 10;
 }
 
-.music-control:hover {
+.control-button:hover {
   background: linear-gradient(135deg, #c9184a 0%, #8b001f 100%);
   transform: scale(1.1);
+}
+
+.restart-button {
+  animation: rotateIn 0.5s ease-out 2s;
 }
 
 /* Card Header */
 .card-header {
   text-align: center;
   margin-bottom: 50px;
+  position: relative;
+}
+
+.sparkle-decoration {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle-decoration.left {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.sparkle-decoration.right {
+  right: 20%;
+  animation-delay: 1s;
+}
+
+.sparkle-decoration::before,
+.sparkle-decoration::after {
+  content: '';
+  position: absolute;
+  background: #ff4d6d;
+}
+
+.sparkle-decoration::before {
+  width: 2px;
+  height: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-decoration::after {
+  width: 12px;
+  height: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .card-title {
@@ -198,6 +306,18 @@
   margin-bottom: 30px;
   text-align: center;
   font-weight: 700;
+  position: relative;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff8fa3, transparent);
 }
 
 .page-text {
@@ -237,6 +357,15 @@
   font-size: 16px;
   color: #8b001f;
   font-style: italic;
+  margin-bottom: 15px;
+}
+
+.signature-hearts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
 }
 
 /* Navigation */
@@ -308,6 +437,17 @@
   }
 }
 
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
 @keyframes cardOpen {
   0% {
     opacity: 0;
@@ -346,6 +486,28 @@
   }
 }
 
+@keyframes rotateIn {
+  from {
+    transform: rotate(-180deg) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .envelope {
@@ -371,5 +533,15 @@
 
   .page-text {
     font-size: 18px;
+  }
+
+  .card-controls {
+    top: 15px;
+    right: 15px;
+  }
+
+  .control-button {
+    width: 42px;
+    height: 42px;
   }
 }

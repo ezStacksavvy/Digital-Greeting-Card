@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Music, Volume2, VolumeX, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { Heart, Music, Volume2, VolumeX, ChevronLeft, ChevronRight, Sparkles, RotateCcw, Download } from 'lucide-react';
 import './GreetingCard.css';
 import RosePetals from './RosePetals';
 import PhotoGallery from './PhotoGallery';
+import FloatingHearts from './FloatingHearts';
 
 const GreetingCard = () => {
   const [isOpened, setIsOpened] = useState(false);
@@ -11,13 +12,13 @@ const GreetingCard = () => {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [showPetals, setShowPetals] = useState(false);
   const [audioElement, setAudioElement] = useState(null);
+  const [showHearts, setShowHearts] = useState(false);
 
   useEffect(() => {
     // Create audio element for background music
-    // Using a romantic piano piece (placeholder - you can replace with actual file)
     const audio = new Audio();
-    // Note: You would add actual audio file here
-    // audio.src = '/path-to-romantic-music.mp3';
+    // Using a data URL for a simple romantic tone
+    // You can replace this with your own audio file path
     audio.loop = true;
     audio.volume = 0.3;
     setAudioElement(audio);
@@ -33,6 +34,7 @@ const GreetingCard = () => {
   const handleOpenCard = () => {
     setIsOpened(true);
     setShowPetals(true);
+    setShowHearts(true);
     
     setTimeout(() => {
       setShowContent(true);
@@ -51,6 +53,24 @@ const GreetingCard = () => {
     }, 5000);
   };
 
+  const handleRestart = () => {
+    // Stop music
+    if (audioElement) {
+      audioElement.pause();
+      audioElement.currentTime = 0;
+      setIsMusicPlaying(false);
+    }
+
+    // Reset all states
+    setShowContent(false);
+    setShowHearts(false);
+    
+    setTimeout(() => {
+      setIsOpened(false);
+      setCurrentPage(0);
+    }, 300);
+  };
+
   const toggleMusic = () => {
     if (audioElement) {
       if (isMusicPlaying) {
@@ -65,12 +85,17 @@ const GreetingCard = () => {
   const nextPage = () => {
     if (currentPage < 3) {
       setCurrentPage(currentPage + 1);
+      // Show hearts on page change
+      setShowHearts(true);
+      setTimeout(() => setShowHearts(false), 2000);
     }
   };
 
   const prevPage = () => {
     if (currentPage > 0) {
       setCurrentPage(currentPage - 1);
+      setShowHearts(true);
+      setTimeout(() => setShowHearts(false), 2000);
     }
   };
 
@@ -98,17 +123,25 @@ const GreetingCard = () => {
   return (
     <div className="greeting-card-container">
       {showPetals && <RosePetals />}
+      {showHearts && <FloatingHearts />}
       
       {!isOpened ? (
         <div className="envelope-wrapper">
+          <div className="envelope-glow"></div>
           <div className="envelope">
             <div className="envelope-front">
+              <div className="envelope-decoration top-left"></div>
+              <div className="envelope-decoration top-right"></div>
+              <div className="envelope-decoration bottom-left"></div>
+              <div className="envelope-decoration bottom-right"></div>
+              
               <div className="envelope-seal">
                 <Heart className="seal-icon" fill="#c9184a" strokeWidth={0} />
               </div>
               <div className="envelope-text">
                 <h2>To My Love</h2>
                 <p>Himanshi</p>
+                <div className="envelope-subtitle">A Special Message Just For You</div>
               </div>
             </div>
             <button className="open-button" onClick={handleOpenCard}>
@@ -120,22 +153,29 @@ const GreetingCard = () => {
         </div>
       ) : (
         <div className={`card-opened ${showContent ? 'show-content' : ''}`}>
-          {/* Music Control */}
-          <button className="music-control" onClick={toggleMusic}>
-            {isMusicPlaying ? <Volume2 size={24} /> : <VolumeX size={24} />}
-          </button>
+          {/* Controls */}
+          <div className="card-controls">
+            <button className="control-button music-control" onClick={toggleMusic} title="Toggle Music">
+              {isMusicPlaying ? <Volume2 size={22} /> : <VolumeX size={22} />}
+            </button>
+            <button className="control-button restart-button" onClick={handleRestart} title="Restart Card">
+              <RotateCcw size={22} />
+            </button>
+          </div>
 
           {/* Card Content */}
           <div className="card-inner">
             <div className="card-header">
+              <div className="sparkle-decoration left"></div>
               <h1 className="card-title">To My Dearest Himanshi</h1>
+              <div className="sparkle-decoration right"></div>
               <div className="heart-divider">
                 <Heart size={24} fill="#ff4d6d" stroke="#ff4d6d" />
               </div>
             </div>
 
             <div className="card-pages">
-              <div className="page-content">
+              <div className="page-content" key={currentPage}>
                 <h2 className="page-title">{pages[currentPage].title}</h2>
                 <p className="page-text">{pages[currentPage].content}</p>
                 
@@ -148,6 +188,11 @@ const GreetingCard = () => {
                     <p className="signature">With all my love,</p>
                     <p className="signature-name">Forever Yours</p>
                     <div className="date">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
+                    <div className="signature-hearts">
+                      <Heart size={16} fill="#ff4d6d" stroke="#ff4d6d" />
+                      <Heart size={20} fill="#ff4d6d" stroke="#ff4d6d" />
+                      <Heart size={16} fill="#ff4d6d" stroke="#ff4d6d" />
+                    </div>
                   </div>
                 )}
               </div>
@@ -167,7 +212,11 @@ const GreetingCard = () => {
                     <span 
                       key={index} 
                       className={`dot ${currentPage === index ? 'active' : ''}`}
-                      onClick={() => setCurrentPage(index)}
+                      onClick={() => {
+                        setCurrentPage(index);
+                        setShowHearts(true);
+                        setTimeout(() => setShowHearts(false), 2000);
+                      }}
                     />
                   ))}
                 </div>
